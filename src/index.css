@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+* {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- Animasi Dasar --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* --- Animasi Blob --- */
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+.animate-blob {
+  animation: blob-float 10s infinite alternate ease-in-out;
+}
+
+.delay-2000 { animation-delay: 2s; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 100px; /* Jarak agar judul tidak tertutup navbar sticky */
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hidden-element {
+  opacity: 0;
+  transform: translateY(40px); /* Jarak tarik lebih jauh agar lebih dramatis */
+  transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1); /* Efek pergerakan lebih halus */
+  will-change: transform, opacity;
+}
+
+/* Keadaan aktif */
+.show-element {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Tambahkan variasi delay manual di CSS */
+.delay-100 { transition-delay: 100ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-700 { transition-delay: 700ms; }
+
+@keyframes soft-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4); }
+  100% { transform: scale(1); }
+}
+
+.animate-kedut {
+  animation: soft-pulse 2s infinite ease-in-out;
+}
